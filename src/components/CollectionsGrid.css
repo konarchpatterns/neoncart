@@ -1,0 +1,96 @@
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.collection-item {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.collection-img img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.collection-item:hover .collection-img img {
+    transform: scale(1.05);
+}
+
+.collection-card {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.collection-item:hover .collection-card {
+    bottom: 40px;
+}
+
+.col-name {
+    color: #28a745;
+    /* Varies by card usually but sticking to green for simplicity or pass as prop */
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* We can use nth-child to vary colors if needed, but the bg handles the vibe */
+.collection-item:nth-child(2) .col-name {
+    color: var(--color-primary);
+}
+
+.collection-item:nth-child(3) .col-name {
+    color: #dc3545;
+}
+
+.col-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.col-discount {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.col-btn {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+}
+
+.col-btn:hover {
+    border-color: #000;
+}
+
+@media (max-width: 991px) {
+    .collections-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .collections-grid {
+        grid-template-columns: 1fr;
+    }
+}

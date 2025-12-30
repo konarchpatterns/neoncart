@@ -1,0 +1,150 @@
+.promo-section {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.promo-container {
+    display: flex;
+    width: 100%;
+}
+
+.promo-col {
+    flex: 1;
+    position: relative;
+    height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Explore Column */
+.explore-col {
+    background-color: #f7f7f7;
+}
+
+.explore-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15rem;
+    font-weight: 900;
+    color: #fff;
+    opacity: 1;
+    z-index: 1;
+    pointer-events: none;
+    /* Text outline effect for contrast if needed, or just white on grey */
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.explore-img {
+    z-index: 2;
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    height: 90%;
+}
+
+.explore-img img {
+    height: 100%;
+    object-fit: contain;
+}
+
+.explore-content {
+    z-index: 3;
+    position: absolute;
+    right: 15%;
+    top: 40%;
+}
+
+.explore-content h3 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+/* Sale Column */
+.sale-col {
+    background-color: #fcfcfc;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.sale-bg-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.1;
+    /* Faded bg image */
+}
+
+.sale-bg-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sale-content {
+    z-index: 2;
+    text-align: center;
+}
+
+.sale-content h3 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.timer {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.time-box {
+    width: 70px;
+    height: 70px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.time-box .num {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1;
+}
+
+.time-box .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+@media (max-width: 991px) {
+    .promo-container {
+        flex-direction: column;
+    }
+
+    .promo-col {
+        height: 500px;
+    }
+
+    .explore-bg-text {
+        font-size: 8rem;
+    }
+}

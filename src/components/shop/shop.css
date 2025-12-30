@@ -1,0 +1,399 @@
+/* Shop Specific Styles */
+
+/* Shop Header - Categories */
+.shop-header-categories {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 120px 0 60px;
+    /* Increased top padding to clear Navbar */
+    background-color: #fff;
+    /* Changed from light grey to white to match new look */
+}
+
+.category-item {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.category-circle-thumb {
+    width: 200px;
+    /* Larger size */
+    height: 200px;
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto 20px;
+    /* overflow: hidden;  We need overflow visible for the badge actually, or handle it differently */
+}
+
+/* We need the image to be round, but badge to stick out? 
+   No, in the design the badge is floating on the top left edge. 
+   So wrapper is relative, image is round. */
+
+.category-circle-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: all 0.5s ease;
+}
+
+.cat-badge {
+    position: absolute;
+    top: 5px;
+    left: 0px;
+    background-color: #ff4135;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    line-height: 1;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(255, 65, 53, 0.4);
+}
+
+.cat-badge span {
+    font-size: 16px;
+}
+
+.cat-badge small {
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.cat-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.cat-overlay i {
+    color: white;
+    font-size: 24px;
+    transform: scale(0);
+    transition: all 0.3s ease;
+}
+
+/* Hover effects */
+.category-item:hover .cat-overlay {
+    opacity: 1;
+}
+
+.category-item:hover .cat-overlay i {
+    transform: scale(1);
+    background: #ff4135;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.category-name {
+    font-weight: 800;
+    /* Bolder */
+    font-size: 24px;
+    /* Larger */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+.category-count {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+/* Shop Filters - Horizontal Bar */
+.shop-filters-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 30px;
+    background: #fff;
+}
+
+.filter-left,
+.filter-right {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid #e0e0e0;
+    padding: 10px 20px;
+    /* Slightly larger */
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    border-color: #000;
+    color: #000;
+}
+
+.filter-btn i {
+    font-size: 10px;
+}
+
+/* Product Grid */
+.product-list-container {
+    padding: 0 40px 60px;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+}
+
+@media (max-width: 1400px) {
+    .shop-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .shop-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .shop-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .shop-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-filters-bar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    /* Adjust categories for mobile */
+    .shop-header-categories {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .category-circle-thumb {
+        width: 150px;
+        height: 150px;
+    }
+
+    .cat-badge {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+.shop-product-card {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.shop-product-image-wrap {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.shop-product-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.shop-product-card:hover .shop-product-image {
+    transform: scale(1.05);
+}
+
+.shop-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.shop-badge {
+    padding: 3px 10px;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-new {
+    background-color: #000;
+}
+
+.badge-sale {
+    background-color: #ff4135;
+}
+
+.shop-product-info {
+    text-align: left;
+}
+
+.shop-category {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.shop-title {
+    font-size: 15px;
+    margin: 0 0 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.shop-price {
+    font-weight: 600;
+    color: #000;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 8px;
+    font-weight: 400;
+}
+
+/* Pagination */
+.shop-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 50px 0 20px;
+}
+
+.page-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #333;
+}
+
+.page-link.active {
+    background-color: #ff4135;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 65, 53, 0.3);
+}
+
+.page-link:hover:not(.active) {
+    background-color: #f0f0f0;
+}
+
+/* Shop Footer */
+.shop-newsletter-banner {
+    background-color: #f4f4f4;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.shop-newsletter-content h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.shop-newsletter-content p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.shop-input-group {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+}
+
+.shop-input-group input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-right: none;
+    outline: none;
+}
+
+.shop-input-group button {
+    background-color: #000;
+    color: white;
+    padding: 0 30px;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.shop-input-group button:hover {
+    background-color: #ff4135;
+}
+
+.shop-instagram {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.insta-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 1;
+}

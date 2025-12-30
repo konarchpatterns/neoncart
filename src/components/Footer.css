@@ -1,0 +1,138 @@
+.footer {
+    background-color: var(--color-footer-bg);
+    color: #aaa;
+    padding: 80px 0 30px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.footer-logo a {
+    color: #fff;
+    font-size: 24px;
+}
+
+.about-col p {
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.products-col ul li {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.products-col img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.fp-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.fp-info a {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.fp-info a:hover {
+    color: var(--color-primary);
+}
+
+.fp-info span {
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.newsletter-form {
+    position: relative;
+    margin-top: 20px;
+}
+
+.newsletter-form input {
+    width: 100%;
+    padding: 12px 15px;
+    padding-right: 50px;
+    background-color: #2b2b2b;
+    border: none;
+    color: #fff;
+    outline: none;
+}
+
+.newsletter-form button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 45px;
+    background-color: var(--color-primary);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2b2b2b;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-icons a {
+    color: #fff;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--color-primary);
+}
+
+@media (max-width: 991px) {
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
